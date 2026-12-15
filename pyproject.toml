@@ -20,6 +20,10 @@ classifiers = [
   "Natural Language :: English",
 ]
 
+[project.urls]
+Homepage = "https://github.com/Farhamghahremani/sitesaz"
+Demo = "https://farhamghahremani.github.io/sitesaz/"
+
 [project.scripts]
 sitesaz = "sitesaz.cli:main"
 

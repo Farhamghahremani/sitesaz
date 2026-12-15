@@ -6,7 +6,7 @@
 A static site generator for cafés, shops, salons and every small business,
 with first-class **Persian / RTL** support next to English.
 
-[فارسی](README.fa.md) · [Live demo](#live-demo) · [Quick start](#quick-start)
+[فارسی](README.fa.md) · [Live demo](https://farhamghahremani.github.io/sitesaz/) · [Quick start](#quick-start)
 
 ![tests](https://img.shields.io/badge/tests-passing-brightgreen) ![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-black)
 
@@ -40,7 +40,7 @@ host for free anywhere (GitHub Pages, Cloudflare Pages, Netlify, any web server)
 ## Quick start
 
 ```bash
-pip install git+https://github.com/OWNER/sitesaz
+pip install git+https://github.com/Farhamghahremani/sitesaz
 sitesaz init my-cafe          # creates my-cafe/site.yaml
 sitesaz serve my-cafe         # http://127.0.0.1:8000, rebuilds on save
 sitesaz build my-cafe -o dist # production build
@@ -116,7 +116,7 @@ pip install -e ".[dev]" && pytest
 
 ## Author
 
-Created and maintained by **Farham Ghahremani** ([SiteReady](#)).
+Created and maintained by **Farham Ghahremani** · [GitHub](https://github.com/Farhamghahremani).
 If Sitesaz helped your business, a ⭐ on the repo means a lot.
 
 ## License

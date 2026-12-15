@@ -31,7 +31,7 @@
 <div dir="ltr">
 
 ```bash
-pip install git+https://github.com/OWNER/sitesaz
+pip install git+https://github.com/Farhamghahremani/sitesaz
 sitesaz init my-cafe
 sitesaz serve my-cafe
 sitesaz build my-cafe -o dist

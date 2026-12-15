@@ -70,7 +70,7 @@ def _cmd_init(a):
     f = target / "site.yaml"
     if f.exists() and not a.force:
         sys.exit(f"{f} already exists (use --force to overwrite)")
-    f.write_text(STARTER.format(repo="farhamghahremani/sitesaz"), encoding="utf-8")
+    f.write_text(STARTER.format(repo="Farhamghahremani/sitesaz"), encoding="utf-8")
     (target / "media").mkdir(exist_ok=True)
     print(f"✔ Created {f}\n  Next: edit it, then run `sitesaz serve {target}`")
 
