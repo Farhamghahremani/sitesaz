@@ -8,7 +8,7 @@ with first-class **Persian / RTL** support next to English.
 
 [فارسی](README.fa.md) · [Live demo](https://farhamghahremani.github.io/sitesaz/) · [Quick start](#quick-start)
 
-![tests](https://img.shields.io/badge/tests-passing-brightgreen) ![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-black)
+![tests](https://img.shields.io/badge/tests-passing-brightgreen) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-black)
 
 </div>
 

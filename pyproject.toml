@@ -9,7 +9,7 @@ description = "Bilingual (Persian/English) static site generator for small busin
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Farham Ghahremani" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["jinja2>=3.1", "pyyaml>=6.0"]
 keywords = ["static-site-generator", "persian", "rtl", "small-business", "seo", "jalali"]
 classifiers = [
