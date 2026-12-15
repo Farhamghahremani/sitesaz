@@ -1,0 +1,8 @@
+/* Bazaar — warm, tiled, inspired by Persian bazaar patterns */
+:root{--radius:18px}
+.hero{background-color:color-mix(in srgb,var(--brand) 12%,var(--bg));
+  background-image:repeating-conic-gradient(from 45deg,color-mix(in srgb,var(--brand) 14%,transparent) 0 25%,transparent 0 50%);
+  background-size:42px 42px;border-bottom:6px double var(--brand)}
+.hero .wrap{background:var(--bg);border-radius:var(--radius);padding:36px;box-shadow:0 20px 50px -25px #0006}
+.card{border:2px solid color-mix(in srgb,var(--brand) 35%,var(--line))}
+h2::after{content:"";display:block;width:64px;height:4px;margin-top:8px;border-radius:4px;background:var(--brand)}

@@ -1,0 +1,6 @@
+/* Aurora — soft gradient hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--brand) 35%,transparent),transparent),radial-gradient(900px 400px at 0% 0%,color-mix(in srgb,var(--brand) 18%,transparent),transparent)}
+.hero:has([style]){}
+.hero[style]{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35)),var(--cover) center/cover;color:#fff}
+.hero[style] .tagline{color:#eee}.hero[style] .btn:not(.primary){color:#fff;border-color:#fff8}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--brand) 50%,transparent)}

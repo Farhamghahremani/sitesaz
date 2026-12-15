@@ -1,0 +1,147 @@
+{# Sitesaz page template — author: Farham Ghahremani, MIT #}
+{% set biz = site.business %}{% set c = site.contact or {} %}
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t(biz.name) }}{% if biz.tagline %} — {{ t(biz.tagline) }}{% endif %}</title>
+  <meta name="description" content="{{ t(biz.description or biz.tagline or '') }}">
+  <meta name="theme-color" content="{{ color }}">
+  <meta name="generator" content="Sitesaz {{ version }}">
+  {% if base_url %}<link rel="canonical" href="{{ base_url }}/{{ '' if page == 'index.html' else page|replace('index.html','') }}">{% endif %}
+  {% for a in alternates %}<link rel="alternate" hreflang="{{ a.lang }}" href="{{ a.href or './' }}">
+  {% endfor %}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ t(biz.name) }}">
+  <meta property="og:description" content="{{ t(biz.tagline or '') }}">
+  {% if biz.cover %}<meta property="og:image" content="{{ prefix }}{{ biz.cover }}">{% endif %}
+  <meta property="og:locale" content="{{ 'fa_IR' if lang == 'fa' else 'en_US' }}">
+  <link rel="icon" href="{{ prefix }}icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="{{ prefix }}manifest.webmanifest">
+  <link rel="stylesheet" href="{{ prefix }}assets/style.css">
+  <style>:root{--brand: {{ color }};}</style>
+  <script type="application/ld+json">{{ json_ld|safe }}</script>
+</head>
+<body class="lang-{{ lang }}">
+<a class="skip" href="#main">{{ s.nav_home }}</a>
+<header class="topbar">
+  <div class="wrap row">
+    <a class="logo" href="{{ prefix or './' }}">{{ t(biz.name) }}</a>
+    <nav class="nav">
+      {% if site.services %}<a href="#services">{{ s.nav_services }}</a>{% endif %}
+      {% if site.menu %}<a href="#menu">{{ s.nav_menu }}</a>{% endif %}
+      {% if site.gallery %}<a href="#gallery">{{ s.nav_gallery }}</a>{% endif %}
+      {% if hours %}<a href="#hours">{{ s.nav_hours }}</a>{% endif %}
+      <a href="#contact">{{ s.nav_contact }}</a>
+      {% if other_lang %}<a class="lang" href="{{ other_lang.href or './' }}" hreflang="{{ other_lang.lang }}">{{ s.switch_lang }}</a>{% endif %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero"{% if biz.cover %} style="--cover:url('{{ prefix }}{{ biz.cover }}')"{% endif %}>
+  <div class="wrap">
+    {% if hours %}<span class="badge" data-hours='{{ hours|map(attribute="raw")|list|tojson }}' data-days='{{ hours|map(attribute="key")|list|tojson }}' data-open="{{ s.open_now }}" data-closed="{{ s.closed_now }}" data-tz="{{ site.timezone or '' }}"></span>{% endif %}
+    <h1>{{ t(biz.name) }}</h1>
+    {% if biz.tagline %}<p class="tagline">{{ t(biz.tagline) }}</p>{% endif %}
+    <div class="ctas">
+      {% if c.phone %}<a class="btn primary" href="tel:{{ c.phone|replace(' ','') }}">{{ s.cta_call }}</a>{% endif %}
+      {% if c.whatsapp %}<a class="btn" href="https://wa.me/{{ c.whatsapp|replace('+','')|replace(' ','') }}">{{ s.cta_whatsapp }}</a>{% endif %}
+      {% if c.map_url %}<a class="btn" href="{{ c.map_url }}" rel="noopener">{{ s.cta_directions }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% if biz.description %}
+<section class="about wrap"><p>{{ t(biz.description) }}</p></section>
+{% endif %}
+
+{% if site.services %}
+<section id="services" class="wrap">
+  <h2>{{ s.section_services }}</h2>
+  <div class="grid">
+  {% for sv in site.services %}
+    <article class="card">
+      {% if sv.icon %}<div class="icon" aria-hidden="true">{{ sv.icon }}</div>{% endif %}
+      <h3>{{ t(sv.title) }}</h3>
+      {% if sv.text %}<p>{{ t(sv.text) }}</p>{% endif %}
+      {% if sv.price %}<p class="price">{{ num(sv.price) }}{{ s.currency_suffix if lang == 'fa' and site.currency == 'IRT' else '' }}</p>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if site.menu %}
+<section id="menu" class="wrap">
+  <h2>{{ s.section_menu }}</h2>
+  {% for group in site.menu|groupby('category') %}
+    {% if group.grouper %}<h3 class="cat">{{ t(group.list[0].category_label or group.grouper) }}</h3>{% endif %}
+    <ul class="menu">
+    {% for m in group.list %}
+      <li><span class="mname">{{ t(m.name) }}{% if m.note %}<small>{{ t(m.note) }}</small>{% endif %}</span>
+          <span class="dots" aria-hidden="true"></span>
+          <span class="mprice">{{ num(m.price) if m.price else '' }}</span></li>
+    {% endfor %}
+    </ul>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if site.gallery %}
+<section id="gallery" class="wrap">
+  <h2>{{ s.section_gallery }}</h2>
+  <div class="gallery">
+  {% for g in site.gallery %}
+    <figure><img src="{{ prefix }}{{ g.src }}" alt="{{ t(g.alt or '') }}" loading="lazy" decoding="async"></figure>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if site.testimonials %}
+<section class="wrap">
+  <h2>{{ s.section_testimonials }}</h2>
+  <div class="grid">
+  {% for q in site.testimonials %}
+    <blockquote class="card quote"><p>“{{ t(q.text) }}”</p><cite>{{ t(q.name) }}</cite></blockquote>
+  {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if hours %}
+<section id="hours" class="wrap">
+  <h2>{{ s.section_hours }}</h2>
+  <table class="hours">
+  {% for h in hours %}<tr data-day="{{ h.key }}"><th>{{ h.label }}</th><td>{{ h.value }}</td></tr>
+  {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+{% if site.faq %}
+<section class="wrap">
+  <h2>{{ s.section_faq }}</h2>
+  {% for f in site.faq %}<details class="faq"><summary>{{ t(f.q) }}</summary><p>{{ t(f.a) }}</p></details>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section id="contact" class="wrap contact">
+  <h2>{{ s.section_contact }}</h2>
+  {% if c.address %}<p>{{ t(c.address) }}{% if c.city %}، {{ t(c.city) }}{% endif %}</p>{% endif %}
+  {% if c.phone %}<p><a href="tel:{{ c.phone|replace(' ','') }}" dir="ltr">{{ num(c.phone) }}</a></p>{% endif %}
+  {% if c.email %}<p><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>{% endif %}
+  {% if site.social %}<p class="social">{% for k, v in site.social.items() %}{% if v %}<a href="{{ v }}" rel="me noopener">{{ k|capitalize }}</a>{% endif %}{% endfor %}</p>{% endif %}
+</section>
+</main>
+
+<footer class="footer"><div class="wrap">
+  <span>© {{ t(biz.name) }}</span>
+  <span>{{ s.made_with }} · {{ updated }}</span>
+</div></footer>
+<script src="{{ prefix }}assets/site.js" defer></script>
+</body>
+</html>

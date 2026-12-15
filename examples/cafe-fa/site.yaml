@@ -1,0 +1,57 @@
+languages: [fa, en]
+theme: bazaar
+brand_color: "#b45309"
+url: https://example.com
+timezone: Asia/Tehran
+currency: IRT
+
+business:
+  type: CafeOrCoffeeShop
+  name: {fa: کافه نارنج, en: Naranj Café}
+  tagline: {fa: قهوه تازه، کیک خانگی، حیاط دنج, en: Fresh coffee, homemade cake, a cozy courtyard}
+  description:
+    fa: کافه نارنج از ۱۳۹۸ در یک خانه قدیمی با حیاط و درخت نارنج، قهوه تازه‌برشته و کیک‌های خانگی سرو می‌کند.
+    en: Since 2019, Naranj Café has served freshly roasted coffee and homemade cakes in an old house with a bitter-orange tree in the courtyard.
+  price_range: "$$"
+
+services:
+  - {icon: "☕", title: {fa: قهوه تخصصی, en: Specialty coffee}, text: {fa: دان تازه‌برشته هر هفته, en: Beans roasted every week}}
+  - {icon: "🍰", title: {fa: کیک خانگی, en: Homemade cakes}, text: {fa: هر روز صبح پخت تازه, en: Baked fresh every morning}}
+  - {icon: "🌿", title: {fa: حیاط و فضای باز, en: Courtyard seating}, text: {fa: میز زیر درخت نارنج, en: Tables under the orange tree}}
+
+menu:
+  - {category: hot, category_label: {fa: نوشیدنی گرم, en: Hot drinks}, name: {fa: اسپرسو, en: Espresso}, price: "85,000"}
+  - {category: hot, name: {fa: کاپوچینو, en: Cappuccino}, price: "120,000"}
+  - {category: hot, name: {fa: چای زعفرانی, en: Saffron tea}, note: {fa: با نبات, en: with rock candy}, price: "70,000"}
+  - {category: cake, category_label: {fa: کیک و شیرینی, en: Cakes}, name: {fa: کیک هویج, en: Carrot cake}, price: "110,000"}
+  - {category: cake, name: {fa: چیزکیک نارنج, en: Bitter-orange cheesecake}, price: "140,000"}
+
+testimonials:
+  - {name: {fa: سارا, en: Sara}, text: {fa: بهترین چیزکیکی که خوردم!, en: The best cheesecake I've ever had!}}
+  - {name: {fa: علی, en: Ali}, text: {fa: حیاطش عصرها فوق‌العاده‌ست., en: The courtyard is magical in the evening.}}
+
+faq:
+  - {q: {fa: رزرو لازم است؟, en: "Do I need a reservation?"}, a: {fa: برای گروه‌های بیش از ۶ نفر بله., en: Only for groups larger than 6.}}
+  - {q: {fa: پارکینگ دارید؟, en: "Is there parking?"}, a: {fa: پارکینگ عمومی در ۱۰۰ متری است., en: Public parking is 100 m away.}}
+
+hours:
+  sat: "08:00-22:00"
+  sun: "08:00-22:00"
+  mon: "08:00-22:00"
+  tue: "08:00-22:00"
+  wed: "08:00-22:00"
+  thu: "08:00-13:00, 16:00-23:30"
+  fri: closed
+
+contact:
+  phone: "+98 21 1234 5678"
+  whatsapp: "+98 912 000 0000"
+  email: hello@example.com
+  address: {fa: خیابان ولیعصر، کوچه نارنج، پلاک ۱۰, en: 10 Naranj Alley, Valiasr St}
+  city: {fa: تهران, en: Tehran}
+  country: IR
+  geo: [35.7219, 51.4091]
+  map_url: https://www.openstreetmap.org/?mlat=35.7219&mlon=51.4091#map=17/35.7219/51.4091
+
+social:
+  instagram: https://instagram.com/example

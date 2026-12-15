@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sitesaz"
+version = "0.1.0"
+description = "Bilingual (Persian/English) static site generator for small businesses — one YAML file in, a fast, SEO-ready, RTL-aware website out."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Farham Ghahremani" }]
+requires-python = ">=3.9"
+dependencies = ["jinja2>=3.1", "pyyaml>=6.0"]
+keywords = ["static-site-generator", "persian", "rtl", "small-business", "seo", "jalali"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Site Management",
+  "Natural Language :: Persian",
+  "Natural Language :: English",
+]
+
+[project.scripts]
+sitesaz = "sitesaz.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sitesaz = ["themes/*/*", "locales/*.yaml"]
