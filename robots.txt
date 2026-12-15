@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://Farhamghahremani.github.io/sitesaz/sitemap.xml
